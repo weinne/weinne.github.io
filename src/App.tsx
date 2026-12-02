@@ -1,216 +1,112 @@
-import { Book, GraduationCap, MenuIcon, Moon, Sun, X, Instagram, Twitter, Linkedin } from 'lucide-react';
 import { useState } from 'react';
+import { BookOpen, Church, Code2, ExternalLink, Github, Instagram, Linkedin, Menu, Moon, Sun, X } from 'lucide-react';
 import { useTheme } from './ThemeContext';
+
+const projects = [
+  { name: 'AliançaApp', category: 'Gestão para igrejas', description: 'Um sistema de gestão para igrejas, criado para simplificar o cuidado com membros e finanças.', href: 'https://alianca.app', action: 'Conhecer o AliançaApp', icon: Church },
+  { name: 'Cristo na Bíblia', category: 'Estudo bíblico', description: 'Um projeto para explorar como Cristo é revelado em toda a Escritura.', href: 'https://github.com/weinne/cristo-na-biblia', action: 'Ver código no GitHub', icon: BookOpen },
+  { name: 'Liturgia Reformada', category: 'Culto e liturgia', description: 'Um recurso para ajudar igrejas e pastores na organização de cultos reformados centrados no evangelho.', href: 'https://github.com/weinne/liturgiareformada', action: 'Ver código no GitHub', icon: BookOpen },
+];
+
+const navigation = [
+  { href: '#sobre', label: 'Sobre' },
+  { href: '#formacao', label: 'Formação' },
+  { href: '#projetos', label: 'Projetos' },
+  { href: '#contato', label: 'Contato' },
+];
 
 function App() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const { isDark, toggleDark } = useTheme();
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 transition-colors duration-200">
-      {/* Navigation */}
-      <nav className="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-sm z-50">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between h-16">
-            <div className="flex-shrink-0 flex items-center">
-              <h1 className="text-xl font-serif font-bold text-gray-900 dark:text-white">Weinne Santos</h1>
-            </div>
-            
-            {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
-              <a href="#sobre" className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Sobre</a>
-              <a href="#projetos" className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Projetos</a>
-              <a href="#blog" className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Blog</a>
-              <a href="#contato" className="text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Contato</a>
-              <button
-                onClick={toggleDark}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-                aria-label="Toggle dark mode"
-              >
-                {isDark ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-            </div>
-
-            {/* Mobile menu button */}
-            <div className="md:hidden flex items-center space-x-4">
-              <button
-                onClick={toggleDark}
-                className="p-2 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300"
-                aria-label="Toggle dark mode"
-              >
-                {isDark ? <Sun size={20} /> : <Moon size={20} />}
-              </button>
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-gray-700 dark:text-gray-300"
-              >
-                {isMenuOpen ? <X size={24} /> : <MenuIcon size={24} />}
-              </button>
-            </div>
+    <div className="min-h-screen bg-white text-slate-800 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      <header className="sticky top-0 z-50 border-b border-slate-200/70 bg-white/95 backdrop-blur dark:border-slate-800 dark:bg-slate-950/95">
+        <nav aria-label="Navegação principal" className="mx-auto flex h-20 max-w-6xl items-center justify-between px-6">
+          <a href="#inicio" className="font-serif text-xl font-bold tracking-tight text-slate-900 dark:text-white">Weinne Santos<span className="text-emerald-700 dark:text-emerald-400">.</span></a>
+          <div className="hidden items-center gap-8 md:flex">
+            {navigation.map((item) => <a key={item.href} href={item.href} className="text-sm font-medium text-slate-600 transition-colors hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400">{item.label}</a>)}
           </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {isMenuOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-white dark:bg-gray-900 shadow-lg">
-              <a href="#sobre" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Sobre</a>
-              <a href="#projetos" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Projetos</a>
-              <a href="#blog" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Blog</a>
-              <a href="#contato" className="block px-3 py-2 text-gray-700 dark:text-gray-300 hover:text-gray-900 dark:hover:text-white">Contato</a>
-            </div>
+          <div className="flex items-center gap-3">
+            <button onClick={toggleDark} className="rounded-full p-2.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800" aria-label={isDark ? 'Ativar modo claro' : 'Ativar modo escuro'}>{isDark ? <Sun size={20} /> : <Moon size={20} />}</button>
+            <button onClick={() => setIsMenuOpen(!isMenuOpen)} aria-label={isMenuOpen ? 'Fechar menu' : 'Abrir menu'} aria-expanded={isMenuOpen} aria-controls="menu-mobile" className="rounded-full p-2.5 text-slate-700 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800 md:hidden">{isMenuOpen ? <X size={22} /> : <Menu size={22} />}</button>
           </div>
-        )}
-      </nav>
+        </nav>
+        {isMenuOpen && <div id="menu-mobile" className="border-t border-slate-100 bg-white px-6 py-3 dark:border-slate-800 dark:bg-slate-950 md:hidden">{navigation.map((item) => <a key={item.href} href={item.href} onClick={() => setIsMenuOpen(false)} className="block py-3 text-sm font-medium text-slate-700 dark:text-slate-200">{item.label}</a>)}</div>}
+      </header>
 
-      {/* Hero Section */}
-      <div className="pt-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-800 dark:to-gray-900">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <img
-            src="/weinne-instagram.jpg"
-            alt="Weinne Santos"
-            className="w-32 h-32 rounded-full mx-auto mb-8 object-cover shadow-lg"
-          />
-          <h1 className="text-4xl font-serif font-bold text-gray-900 dark:text-white mb-4">Weinne Santos</h1>
-          <p className="text-xl text-gray-600 dark:text-gray-400 mb-8">Pastor presbiteriano</p>
-          
-        </div>
-      </div>
-
-      {/* About Section */}
-      <section id="sobre" className="py-20 bg-white dark:bg-gray-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-8 text-center">Sobre</h2>
-          <div className="prose prose-lg dark:prose-invert mx-auto">
-            <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-justify">
-              Weinne Santos é Bacharel em Sistemas de Informação pela Universidade Federal de Mato Grosso (UFMT, 2015), 
-              bacharel em Teologia pelo Seminário Teológico Rev. José Manoel da Conceição (JMC, 2019), Mestre em 
-              Divindade pelo Centro Presbiteriano de Pós-Graduação Andrew Jumper, cum laude (CPAJ, 2024), licenciado 
-              em Filosofia pelo Centro Universitário Fatecie (UniFatecie, 2024), professor de 
-              História no Seminário Presbiteriano de Jesus e pastor da Igreja Presbiteriana do Jardim América, em Goiânia. Anteriormente, pastoreou a Primeira Igreja Presbiteriana de Mairiporã. 
-              É casado com Aniely e pai de Manuel e Lúcia. Também é desenvolvedor do AliançaApp, um sistema de gestão para igrejas.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Projects Section */}
-      <section id="projetos" className="py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-12 text-center">Projetos</h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-8">
-              <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">AliançaApp</h3>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Um sistema de gestão para igrejas, desenvolvido para tornar mais simples o cuidado com membros e finanças.
-              </p>
-              <a href="https://alianca.app" target="_blank" rel="noopener noreferrer" className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium">Conhecer o AliançaApp →</a>
-            </div>
-            {/* Cristo na Bíblia Project */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-8">
-              <div className="flex items-center mb-4">
-                <Book className="w-6 h-6 text-gray-700 dark:text-gray-300 mr-2" />
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Cristo na Bíblia</h3>
+      <main>
+        <section id="inicio" className="scroll-mt-24 border-b border-slate-100 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-900/40">
+          <div className="mx-auto grid max-w-6xl items-center gap-8 px-6 py-16 sm:py-24 md:grid-cols-[1fr_auto] md:gap-16 md:py-28">
+            <div className="max-w-3xl">
+              <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700 dark:text-emerald-400">Pastor presbiteriano · Desenvolvedor</p>
+              <h1 className="font-serif text-5xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-6xl">Olá, sou Weinne Santos.</h1>
+              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300 sm:text-xl">Sirvo como pastor em Goiânia e desenvolvo ferramentas que ajudam igrejas em seu trabalho.</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a href="#projetos" className="rounded-md bg-emerald-800 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 dark:bg-emerald-500 dark:text-slate-950 dark:hover:bg-emerald-400">Conheça meus projetos</a>
+                <a href="#sobre" className="rounded-md border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 transition-colors hover:border-emerald-700 dark:border-slate-700 dark:text-slate-200">Sobre mim</a>
               </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Um projeto dedicado a explorar como Cristo é revelado em toda a Escritura, 
-                oferecendo estudos e reflexões teológicas sobre a centralidade de Cristo na Bíblia.
-              </p>
-              <a 
-                href="https://github.com/weinne/cristo-na-biblia" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium"
-              >
-                Ver código no GitHub →
-              </a>
             </div>
+            <img src="/weinne-instagram.jpg" alt="Weinne Santos" width="150" height="150" className="h-32 w-32 rounded-full object-cover shadow-lg ring-8 ring-white dark:ring-slate-800 md:h-36 md:w-36" />
+          </div>
+        </section>
 
-            {/* Liturgia Reformada Project */}
-            <div className="bg-white dark:bg-gray-900 rounded-lg shadow-md p-8">
-              <div className="flex items-center mb-4">
-                <GraduationCap className="w-6 h-6 text-gray-700 dark:text-gray-300 mr-2" />
-                <h3 className="text-xl font-semibold text-gray-900 dark:text-white">Liturgia Reformada</h3>
-              </div>
-              <p className="text-gray-600 dark:text-gray-400 mb-4">
-                Um recurso para ajudar igrejas e pastores a estruturarem cultos reformados, 
-                baseando-se nas categorias litúrgicas de Bryan Chapell e em uma teologia centrada no evangelho.
-              </p>
-              <a 
-                href="https://github.com/weinne/liturgiareformada" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-300 font-medium"
-              >
-                Ver código no GitHub →
-              </a>
+        <section id="sobre" className="scroll-mt-24 px-6 py-20 sm:py-24">
+          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_2fr] md:gap-20">
+            <div><p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Sobre mim</p><h2 className="font-serif text-4xl font-bold text-slate-900 dark:text-white">Ministério e tecnologia</h2></div>
+            <div className="space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
+              <p>Sou pastor da Igreja Presbiteriana do Jardim América, em Goiânia. Antes, pastoreei a Primeira Igreja Presbiteriana de Mairiporã. Sou casado com Aniely e pai de Manuel e Lúcia.</p>
+              <p>Também sou desenvolvedor e criador do AliançaApp. Gosto de pensar em maneiras de usar a tecnologia para tornar o trabalho das igrejas mais simples.</p>
+              <a href="https://ipjagyn.org.br" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline dark:text-emerald-400">Conheça a Igreja Presbiteriana do Jardim América <ExternalLink size={17} /></a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Blog Section */}
-      <section id="blog" className="py-20 bg-white dark:bg-gray-900">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-8">Blog</h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
-            Acompanhe minhas reflexões teológicas, análises e estudos no Medium
-          </p>
-          <a 
-            href="https://medium.com/@weinne" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-gray-800 dark:bg-gray-700 hover:bg-gray-700 dark:hover:bg-gray-600 transition-colors duration-200"
-          >
-            Visitar Blog
-          </a>
-        </div>
-      </section>
-
-      {/* Contact Section */}
-      <section id="contato" className="py-20 bg-gray-50 dark:bg-gray-800">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl font-serif font-bold text-gray-900 dark:text-white mb-8">Contato</h2>
-          <div className="flex flex-col items-center space-y-4">
-            <div className="flex items-center space-x-6 mt-4">
-              <a
-                href="https://instagram.com/weinne"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
-                aria-label="Instagram"
-              >
-                <Instagram className="w-6 h-6" />
-              </a>
-              <a
-                href="https://x.com/revweinne"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
-                aria-label="Twitter"
-              >
-                <Twitter className="w-6 h-6" />
-              </a>
-              <a
-                href="https://linkedin.com/in/weinne"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors duration-200"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="w-6 h-6" />
-              </a>
+        <section id="formacao" className="scroll-mt-24 border-y border-slate-100 bg-slate-50/70 px-6 py-20 dark:border-slate-800 dark:bg-slate-900/40">
+          <div className="mx-auto grid max-w-6xl gap-8 md:grid-cols-[1fr_2fr] md:gap-20">
+            <div><p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Trajetória</p><h2 className="font-serif text-4xl font-bold text-slate-900 dark:text-white">Formação e ensino</h2></div>
+            <div>
+              <ul className="divide-y divide-slate-200 dark:divide-slate-700">
+                <li className="py-4 first:pt-0"><strong className="block text-slate-900 dark:text-white">Mestre em Divindade, cum laude</strong><span className="text-slate-600 dark:text-slate-300">Centro Presbiteriano de Pós-Graduação Andrew Jumper · 2024</span></li>
+                <li className="py-4"><strong className="block text-slate-900 dark:text-white">Licenciatura em Filosofia</strong><span className="text-slate-600 dark:text-slate-300">Centro Universitário Fatecie · 2024</span></li>
+                <li className="py-4"><strong className="block text-slate-900 dark:text-white">Bacharelado em Teologia</strong><span className="text-slate-600 dark:text-slate-300">Seminário Teológico Rev. José Manoel da Conceição · 2019</span></li>
+                <li className="py-4"><strong className="block text-slate-900 dark:text-white">Bacharelado em Sistemas de Informação</strong><span className="text-slate-600 dark:text-slate-300">Universidade Federal de Mato Grosso · 2015</span></li>
+              </ul>
+              <p className="mt-5 leading-relaxed text-slate-600 dark:text-slate-300">Professor de História no Seminário Presbiteriano de Jesus.</p>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="bg-white dark:bg-gray-900 py-8">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-500 dark:text-gray-400">
-          <p>© {new Date().getFullYear()} Weinne Santos. Todos os direitos reservados.</p>
-        </div>
-      </footer>
+        <section id="projetos" className="scroll-mt-24 px-6 py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">O que desenvolvo</p>
+            <h2 className="font-serif text-4xl font-bold text-slate-900 dark:text-white">Projetos e recursos</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">Ferramentas e iniciativas voltadas à vida e ao serviço da igreja.</p>
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {projects.map(({ name, category, description, href, action, icon: Icon }) => <article key={name} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7 dark:border-slate-700 dark:bg-slate-900">
+                <Icon className="mb-7 h-7 w-7 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">{category}</p>
+                <h3 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">{name}</h3>
+                <p className="mt-4 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">{description}</p>
+                <a href={href} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline dark:text-emerald-400">{action} <ExternalLink size={16} /></a>
+              </article>)}
+            </div>
+          </div>
+        </section>
+
+        <section id="contato" className="scroll-mt-24 bg-slate-900 px-6 py-20 text-white dark:bg-slate-900">
+          <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 sm:flex-row sm:items-end">
+            <div><p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-300">Contato</p><h2 className="font-serif text-4xl font-bold">Vamos conversar.</h2><p className="mt-4 max-w-xl text-lg text-slate-300">Você pode me encontrar nas redes sociais.</p></div>
+            <div className="flex flex-wrap gap-3">
+              <a href="https://instagram.com/weinne" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-3 text-sm font-semibold hover:border-emerald-300"><Instagram size={18} /> Instagram</a>
+              <a href="https://linkedin.com/in/weinne" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-3 text-sm font-semibold hover:border-emerald-300"><Linkedin size={18} /> LinkedIn</a>
+              <a href="https://github.com/weinne" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-3 text-sm font-semibold hover:border-emerald-300"><Github size={18} /> GitHub</a>
+              <a href="https://x.com/revweinne" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border border-slate-600 px-4 py-3 text-sm font-semibold hover:border-emerald-300"><Code2 size={18} /> X</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="bg-slate-950 px-6 py-6 text-center text-sm text-slate-400">© {new Date().getFullYear()} Weinne Santos.</footer>
     </div>
   );
 }
