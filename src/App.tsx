@@ -4,8 +4,8 @@ import { useTheme } from './ThemeContext';
 
 const projects = [
   { name: 'AliançaApp', category: 'Gestão para igrejas', description: 'Um sistema de gestão para igrejas, criado para simplificar o cuidado com membros e finanças.', href: 'https://alianca.app', action: 'Conhecer o AliançaApp', icon: Church },
-  { name: 'Cristo na Bíblia', category: 'Estudo bíblico', description: 'Um projeto para explorar como Cristo é revelado em toda a Escritura.', href: 'https://github.com/weinne/cristo-na-biblia', action: 'Ver código no GitHub', icon: BookOpen },
-  { name: 'Liturgia Reformada', category: 'Culto e liturgia', description: 'Um recurso para ajudar igrejas e pastores na organização de cultos reformados centrados no evangelho.', href: 'https://github.com/weinne/liturgiareformada', action: 'Ver código no GitHub', icon: BookOpen },
+  { name: 'Cristo na Bíblia', category: 'Estudo bíblico', description: 'Um projeto para explorar como Cristo é revelado em toda a Escritura.', href: 'https://cristonabiblia.netlify.app/', action: 'Acessar projeto', icon: BookOpen },
+  { name: 'Liturgia Reformada', category: 'Culto e liturgia', description: 'Um recurso para ajudar igrejas e pastores na organização de cultos reformados centrados no evangelho.', href: 'https://liturgiareformada.netlify.app/', action: 'Acessar projeto', icon: BookOpen },
 ];
 
 const navigation = [
