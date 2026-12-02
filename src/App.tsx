@@ -12,6 +12,7 @@ const navigation = [
   { href: '#sobre', label: 'Sobre' },
   { href: '#formacao', label: 'Formação' },
   { href: '#projetos', label: 'Projetos' },
+  { href: '#livros', label: 'Livros' },
   { href: '#contato', label: 'Contato' },
 ];
 
@@ -56,6 +57,7 @@ function App() {
             <div><p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Sobre mim</p><h2 className="font-serif text-4xl font-bold text-slate-900 dark:text-white">Ministério e tecnologia</h2></div>
             <div className="space-y-5 text-lg leading-relaxed text-slate-600 dark:text-slate-300">
               <p>Sou pastor da Igreja Presbiteriana do Jardim América, em Goiânia. Antes, pastoreei a Primeira Igreja Presbiteriana de Mairiporã. Sou casado com Aniely e pai de Manuel e Lúcia.</p>
+              <p>Minha fé e meu ministério estão enraizados na tradição reformada, com atenção à centralidade de Cristo nas Escrituras, à vida da igreja e à história da redenção. Valorizo a herança da igreja ao longo dos séculos, sempre sob a autoridade da Palavra de Deus.</p>
               <p>Também sou desenvolvedor e criador do AliançaApp. Gosto de pensar em maneiras de usar a tecnologia para tornar o trabalho das igrejas mais simples.</p>
               <a href="https://ipjagyn.org.br" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline dark:text-emerald-400">Conheça a Igreja Presbiteriana do Jardim América <ExternalLink size={17} /></a>
             </div>
@@ -91,6 +93,32 @@ function App() {
                 <a href={href} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline dark:text-emerald-400">{action} <ExternalLink size={16} /></a>
               </article>)}
             </div>
+          </div>
+        </section>
+
+        <section id="livros" className="scroll-mt-24 border-t border-slate-100 bg-slate-50/70 px-6 py-20 dark:border-slate-800 dark:bg-slate-900/40">
+          <div className="mx-auto max-w-6xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-emerald-700 dark:text-emerald-400">Publicações</p>
+            <h2 className="font-serif text-4xl font-bold text-slate-900 dark:text-white">Livros e traduções</h2>
+            <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-600 dark:text-slate-300">Livros autorais e edições de obras cristãs históricas, disponíveis na Amazon.</p>
+            <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {[
+                { title: 'A fé que recebemos', subtitle: 'Sola Scriptura, tradição e a memória da igreja', author: 'Weinne Santos · Autor', url: 'https://www.amazon.com.br/f%C3%A9-que-recebemos-Scriptura-tradi%C3%A7%C3%A3o-ebook/dp/B0H63R1Y8J/' },
+                { title: 'Evangelho Distorcido', subtitle: 'Um guia bíblico e pastoral sobre seitas, heresias e discernimento cristão', author: 'Weinne Santos · Autor', url: 'https://www.amazon.com.br/Evangelho-Distorcido-pastoral-heresias-discernimento-ebook/dp/B0H5TMYK42/' },
+                { title: 'O poder expulsivo de um novo afeto', subtitle: 'Como o amor por Cristo liberta o coração do amor pelo mundo', author: 'Thomas Chalmers · Tradução de Weinne Santos', url: 'https://www.amazon.com.br/poder-expulsivo-novo-afeto-Cl%C3%A1ssicos-ebook/dp/B0H6R5899N/' },
+                { title: 'Por que Deus se fez homem', subtitle: 'Cur Deus Homo', author: 'Anselmo de Cantuária · Tradução de Weinne Santos', url: 'https://www.amazon.com.br/Por-que-Deus-fez-homem-ebook/dp/B0H61CRYX2/' },
+                { title: 'O Diaconato', subtitle: 'Dois ensaios clássicos sobre o ofício de diácono na igreja presbiteriana', author: 'James B. Ramsay e John L. Girardeau · Tradução de Weinne Santos', url: 'https://www.amazon.com.br/Diaconato-ensaios-cl%C3%A1ssicos-di%C3%A1cono-presbiteriana-ebook/dp/B0H7FMZXRL/' }
+              ].map((book) => (
+                <article key={book.url} className="flex flex-col rounded-xl border border-slate-200 bg-white p-7 dark:border-slate-700 dark:bg-slate-900">
+                  <BookOpen className="mb-6 h-6 w-6 text-emerald-700 dark:text-emerald-400" aria-hidden="true" />
+                  <p className="mb-3 text-sm font-medium text-emerald-800 dark:text-emerald-400">{book.author}</p>
+                  <h3 className="font-serif text-2xl font-bold text-slate-900 dark:text-white">{book.title}</h3>
+                  <p className="mt-3 flex-1 leading-relaxed text-slate-600 dark:text-slate-300">{book.subtitle}</p>
+                  <a href={book.url} target="_blank" rel="noopener noreferrer" className="mt-7 inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline dark:text-emerald-400">Ver na Amazon <ExternalLink size={16} /></a>
+                </article>
+              ))}
+            </div>
+            <a href="https://www.amazon.com.br/stores/Weinne-Santos/author/B08CCKBKPT?ref=ap_rdr&amp;shoppingPortalEnabled=true" target="_blank" rel="noopener noreferrer" className="mt-8 inline-flex items-center gap-2 font-semibold text-emerald-800 hover:underline dark:text-emerald-400">Ver todos os livros na Amazon <ExternalLink size={16} /></a>
           </div>
         </section>
 
